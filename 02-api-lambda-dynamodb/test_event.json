@@ -1,0 +1,6 @@
+{
+  "httpMethod": "POST",
+  "path": "/customers",
+  "body": "{\"name\": \"Test Customer\", \"email\": \"test@example.com\"}",
+  "isBase64Encoded": false
+}
