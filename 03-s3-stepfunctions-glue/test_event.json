@@ -1,0 +1,5 @@
+{
+  "job_name": "customer-data-processing",
+  "input_path": "s3://demo-input-bucket/customers/",
+  "output_path": "s3://demo-output-bucket/processed-customers/"
+}
