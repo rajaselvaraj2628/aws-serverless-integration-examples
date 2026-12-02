@@ -1,0 +1,17 @@
+
+{
+  "Records": [
+    {
+      "eventSource": "aws:s3",
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": {
+          "name": "my-demo-input-bucket"
+        },
+        "object": {
+          "key": "input/customer.json"
+        }
+      }
+    }
+  ]
+}
