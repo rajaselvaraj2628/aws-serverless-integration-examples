@@ -1,0 +1,44 @@
+
+{
+  "Comment": "Process customer files using AWS Glue",
+  "StartAt": "RunGlueJob",
+  "States": {
+    "RunGlueJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName.$": "$.job_name",
+        "Arguments": {
+          "--INPUT_PATH.$": "$.input_path",
+          "--OUTPUT_PATH.$": "$.output_path"
+        }
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Glue.ConcurrentRunsExceededException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "Next": "ProcessingCompleted"
+    },
+    "ProcessingCompleted": {
+      "Type": "Succeed"
+    },
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "GlueProcessingFailed",
+      "Cause": "Customer data processing failed"
+    }
+  }
+}
