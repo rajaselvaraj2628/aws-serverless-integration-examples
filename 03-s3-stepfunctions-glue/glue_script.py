@@ -1,13 +1,6 @@
-
 import sys
 import json
 import traceback
-
-from awsglue.utils import getResolvedOptions
-from awsglue.context import GlueContext
-from awsglue.job import Job
-from pyspark.context import SparkContext
-from pyspark.sql.functions import col, current_timestamp
 
 
 def validate_arguments(args):
@@ -20,6 +13,13 @@ def validate_arguments(args):
 
 def main():
     try:
+        
+        from awsglue.utils import getResolvedOptions
+        from awsglue.context import GlueContext
+        from awsglue.job import Job
+        from pyspark.context import SparkContext
+        from pyspark.sql.functions import col, current_timestamp
+
         args = getResolvedOptions(
             sys.argv,
             ["JOB_NAME", "INPUT_PATH", "OUTPUT_PATH"]
