@@ -51,7 +51,6 @@ def test_successful_customer_creation(mock_dynamodb, api_event):
     assert body["customer"]["email"] == "test@example.com"
 
     mock_dynamodb.put_item.assert_not_called()
-    mock_dynamodb.put_item.assert_not_called()
 
 
 def test_missing_request_body(mock_dynamodb):
