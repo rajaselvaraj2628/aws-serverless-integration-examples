@@ -50,7 +50,14 @@ def test_successful_customer_creation(mock_dynamodb, api_event):
     assert body["customer"]["name"] == "Test Customer"
     assert body["customer"]["email"] == "test@example.com"
 
-    mock_dynamodb.put_item.assert_not_called()
+    mock_dynamodb.put_item.assert_called_once()
+
+    saved_item = mock_dynamodb.put_item.call_args.kwargs["Item"]
+
+    assert saved_item["name"] == "Test Customer"
+    assert saved_item["email"] == "test@example.com"
+    assert "customer_id" in saved_item
+    assert "created_at" in saved_item
 
 
 def test_missing_request_body(mock_dynamodb):
